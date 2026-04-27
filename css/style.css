@@ -1,0 +1,39 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: url("../assets/mario-bg.jpg");
+    background-size: cover;
+}
+
+#board {
+    width: 540px;
+    height: 540px;
+    /* background-color: green; for testing*/
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+
+    background: url("../assets/soil.png");
+    background-size: cover;
+    border: 3px solid white;
+    border-radius: 25px;
+}
+
+#board div {
+    /* board = 540x540, 3x3 = 180x180 per div */
+    width: 180px;
+    height: 180px;
+    background-image: url("../assets/pipe.png");
+    background-size: cover;
+}
+
+#board div img {
+    /* mole image */
+    width: 100px;
+    height: 100px;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}

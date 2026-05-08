@@ -2,70 +2,97 @@ let currentMoleCell
 let currentPlantCell
 let score = 0
 let gameOver = false
+let moleIntervalId
+let plantIntervalId
 
 window.onload = function() {
     setGame()
 }
 
 function setGame() {
-    // set up the grid for the game board in html
-    for (let i = 0; i < 9; i++) { // i goes from 0 to 8, stops at 9
-        // create a div tag with id = 0-8
-        let cell = document.createElement("div")
-        cell.id = i.toString() 
+    const board = document.getElementById("board")
+    board.innerHTML = ""
+
+    // Build the 3x3 board once at game start/reset.
+    for (let i = 0; i < 9; i++) {
+        const cell = document.createElement("div")
+        cell.id = i.toString()
         cell.addEventListener("click", selectCell)
-        document.getElementById("board").appendChild(cell)
+        board.appendChild(cell)
     }
 
-    setInterval(setMole, 1000) // 1 second
-    setInterval(setPlant, 2000) // 2 seconds
+    if (moleIntervalId) {
+        clearInterval(moleIntervalId)
+    }
+    if (plantIntervalId) {
+        clearInterval(plantIntervalId)
+    }
+
+    document.getElementById("restart-button").addEventListener("click", restartGame)
+    restartGame()
+}
+
+function restartGame() {
+    score = 0
+    gameOver = false
+    currentMoleCell = null
+    currentPlantCell = null
+
+    const boardCells = document.querySelectorAll("#board div")
+    boardCells.forEach((cell) => {
+        cell.innerHTML = ""
+    })
+
+    document.getElementById("score").innerText = score.toString()
+    document.getElementById("status").innerText = "Game in progress"
+
+    moleIntervalId = setInterval(setMole, 1000)
+    plantIntervalId = setInterval(setPlant, 2000)
 }
 
 function getRandomCell() {
-    // math.random returns a number between 0-1 (* 8, it generates a number between 0-8)
-    let num = Math.floor(Math.random() * 9)
+    const num = Math.floor(Math.random() * 9)
     return num.toString()
 }
 
 function setMole() {
-
     if (gameOver) {
         return
     }
 
     if (currentMoleCell) {
-        currentMoleCell.innerHTML = "" // remove the mole from the current cell
+        currentMoleCell.innerHTML = ""
     }
 
-    let mole = document.createElement("img")
-    mole.src = "../assets/monty-mole.png"
+    const mole = document.createElement("img")
+    mole.src = "assets/monty-mole.png"
 
-    let num = getRandomCell();
+    const num = getRandomCell()
     if (currentPlantCell && currentPlantCell.id === num) {
-        return;
+        return
     }
+
     currentMoleCell = document.getElementById(num)
     currentMoleCell.appendChild(mole)
-
 }
 
 function setPlant() {
-
     if (gameOver) {
         return
     }
 
     if (currentPlantCell) {
-        currentPlantCell.innerHTML = "" // remove the plant from the current cell
+        currentPlantCell.innerHTML = ""
     }
 
-    let plant = document.createElement("img")
-    plant.src = "../assets/piranha-plant.png"
+    const plant = document.createElement("img")
+    plant.src = "assets/piranha-plant.png"
 
-    let num = getRandomCell();
+    const num = getRandomCell()
     if (currentMoleCell && currentMoleCell.id === num) {
         return
     }
+
     currentPlantCell = document.getElementById(num)
     currentPlantCell.appendChild(plant)
 }
@@ -75,11 +102,17 @@ function selectCell() {
         return
     }
 
-    if (this == currentMoleCell) {
+    if (this === currentMoleCell) {
         score += 10
-        document.getElementById("score").innerText = score.toString() // update score
-    } else if (this == currentPlantCell) {
-        document.getElementById("score").innerText = "Game Over! Final Score: " + score.toString()
+        document.getElementById("score").innerText = score.toString()
+    } else if (this === currentPlantCell) {
         gameOver = true
+        document.getElementById("status").innerText = "Game over! Final score: " + score.toString()
+        if (moleIntervalId) {
+            clearInterval(moleIntervalId)
+        }
+        if (plantIntervalId) {
+            clearInterval(plantIntervalId)
+        }
     }
 }

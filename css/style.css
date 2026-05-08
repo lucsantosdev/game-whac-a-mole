@@ -1,39 +1,215 @@
+:root {
+    --paper: #f6f1e6;
+    --ink: #1e1f26;
+    --accent: #f0542d;
+    --accent-2: #f2b90f;
+    --card: rgba(255, 255, 255, 0.9);
+    --line: rgba(30, 31, 38, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    text-align: center;
-    background: url("../assets/mario-bg.jpg");
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: linear-gradient(120deg, rgba(255, 226, 173, 0.8), rgba(254, 245, 224, 0.92)), url("../assets/mario-bg.jpg");
     background-size: cover;
+    background-position: center;
+}
+
+.page {
+    width: min(1100px, 92vw);
+    margin: 0 auto;
+    padding: 3rem 0 2rem;
+}
+
+.hero {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    color: rgba(30, 31, 38, 0.72);
+}
+
+h1 {
+    margin: 0.4rem 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 1.02rem;
+    max-width: 60ch;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.game-card,
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    backdrop-filter: blur(3px);
+}
+
+.game-card {
+    padding: 1rem;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-head h2,
+.info-card h2 {
+    margin: 0;
+}
+
+#restart-button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(90deg, var(--accent), #dd3f1a);
+    cursor: pointer;
+}
+
+#restart-button:hover {
+    transform: translateY(-1px);
+}
+
+.hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin: 0.8rem 0 1rem;
+}
+
+.hud p {
+    margin: 0;
+    font-weight: 700;
+}
+
+#status {
+    color: #863400;
 }
 
 #board {
-    width: 540px;
-    height: 540px;
-    /* background-color: green; for testing*/
+    width: min(540px, 88vw);
+    aspect-ratio: 1 / 1;
     margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
-
     background: url("../assets/soil.png");
     background-size: cover;
-    border: 3px solid white;
-    border-radius: 25px;
+    border: 4px solid white;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 #board div {
-    /* board = 540x540, 3x3 = 180x180 per div */
-    width: 180px;
-    height: 180px;
+    width: 33.3333%;
+    height: 33.3333%;
     background-image: url("../assets/pipe.png");
     background-size: cover;
+    background-position: center;
 }
 
 #board div img {
-    /* mole image */
-    width: 100px;
-    height: 100px;
+    width: 58%;
+    height: auto;
+    display: block;
+    margin-left: 25%;
     user-select: none;
     -moz-user-select: none;
     -webkit-user-drag: none;
     -webkit-user-select: none;
     -ms-user-select: none;
+}
+
+.info-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-card {
+    padding: 1rem;
+}
+
+.info-card ol,
+.info-card p {
+    margin: 0.7rem 0 0;
+    line-height: 1.45;
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem;
+    align-items: center;
+    width: min(1100px, 92vw);
+    margin: 0 auto;
+    padding: 0 0 1.5rem;
+}
+
+.site-footer p {
+    margin: 0;
+    font-weight: 700;
+}
+
+.site-footer nav {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.site-footer a {
+    text-decoration: none;
+    color: var(--ink);
+    border-bottom: 2px solid transparent;
+    font-weight: 700;
+}
+
+.site-footer a:hover {
+    border-color: var(--accent-2);
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+    }
+
+    .subtitle {
+        margin: 0 auto;
+    }
+
+    .site-footer {
+        justify-content: center;
+        text-align: center;
+    }
 }
